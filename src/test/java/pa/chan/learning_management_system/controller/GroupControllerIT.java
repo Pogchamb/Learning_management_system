@@ -38,7 +38,6 @@ public class GroupControllerIT extends BaseIT {
         assertThat(response.getHeaders().getLocation()).isNotNull();
         assertThat(Objects.requireNonNull(response.getHeaders().getLocation()).getPath()).endsWith("/api/v1/groups/4");
         assertThat(response.getBody()).isNotNull();
-        assert response.getBody() != null;
         assertThat(response.getBody().id()).isEqualTo(4L);
         assertThat(response.getBody().groupName()).isEqualTo("Test_g_4");
         assertThat(response.getBody().studentsInGroup().isEmpty());
@@ -63,7 +62,6 @@ public class GroupControllerIT extends BaseIT {
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.CONFLICT);
         assertThat(response.getBody()).isNotNull();
-        assert response.getBody() != null;
         assertThat(response.getBody().status()).isEqualTo(409);
     }
 
@@ -78,7 +76,6 @@ public class GroupControllerIT extends BaseIT {
                 ApiErrorDto.class
         );
 
-        assert response.getBody() != null;
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
         assertThat(response.getBody()).isNotNull();
         assertThat(response.getBody().status()).isEqualTo(400);
@@ -98,7 +95,6 @@ public class GroupControllerIT extends BaseIT {
         );
 
 
-        assert response.getBody() != null;
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
         assertThat(response.getBody()).isNotNull();
         assertThat(response.getBody().id()).isEqualTo(1L);
@@ -144,7 +140,6 @@ public class GroupControllerIT extends BaseIT {
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.CONFLICT);
         assertThat(response.getBody()).isNotNull();
-        assert response.getBody() != null;
         assertThat(response.getBody().status()).isEqualTo(409);
 
         Integer count = jdbcTemplate.queryForObject(
@@ -165,7 +160,6 @@ public class GroupControllerIT extends BaseIT {
                 1L
         );
 
-        assert response.getBody() != null;
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.CONFLICT);
         assertThat(response.getBody()).isNotNull();
         assertThat(response.getBody().status()).isEqualTo(409);

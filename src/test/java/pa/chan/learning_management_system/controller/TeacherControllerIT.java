@@ -62,7 +62,6 @@ public class TeacherControllerIT extends BaseIT {
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
         assertThat(response.getBody()).isNotNull();
-        assert response.getBody() != null;
         assertThat(response.getBody().status()).isEqualTo(400);
 
         Integer totalCount = jdbcTemplate.queryForObject("SELECT COUNT(*) FROM teachers", Integer.class);

@@ -42,7 +42,6 @@ public class CourseControllerIT extends BaseIT {
         assertThat(response.getHeaders().getLocation()).isNotNull();
         assertThat(Objects.requireNonNull(response.getHeaders().getLocation()).getPath()).endsWith("/api/v1/courses/3");
         assertThat(response.getBody()).isNotNull();
-        assert response.getBody() != null;
         assertThat(response.getBody().id()).isEqualTo(3L);
         assertThat(response.getBody().courseName()).isEqualTo("Course_create");
         assertThat(response.getBody().description()).isEqualTo("Course_create");
@@ -73,7 +72,6 @@ public class CourseControllerIT extends BaseIT {
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.CONFLICT);
         assertThat(response.getBody()).isNotNull();
-        assert response.getBody() != null;
         assertThat(response.getBody().status()).isEqualTo(409);
 
         Integer totalCourses = jdbcTemplate.queryForObject("SELECT COUNT(*) FROM courses", Integer.class);
@@ -93,7 +91,6 @@ public class CourseControllerIT extends BaseIT {
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
         assertThat(response.getBody()).isNotNull();
-        assert response.getBody() != null;
         assertThat(response.getBody().status()).isEqualTo(404);
     }
 
@@ -110,7 +107,6 @@ public class CourseControllerIT extends BaseIT {
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
         assertThat(response.getBody()).isNotNull();
-        assert response.getBody() != null;
         assertThat(response.getBody().status()).isEqualTo(400);
     }
 
@@ -133,7 +129,6 @@ public class CourseControllerIT extends BaseIT {
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
         assertThat(response.getBody()).isNotNull();
-        assert response.getBody() != null;
         assertThat(response.getBody().id()).isEqualTo(1L);
         assertThat(response.getBody().courseName()).isEqualTo("Course_update");
         assertThat(response.getBody().description()).isEqualTo("Course_update_description");
@@ -224,7 +219,6 @@ public class CourseControllerIT extends BaseIT {
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
         assertThat(response.getBody()).isNotNull();
-        assert response.getBody() != null;
         assertThat(response.getBody().id()).isEqualTo(1L);
         assertThat(response.getBody().courseName()).isEqualTo("Course-1");
         assertThat(response.getBody().teacher().id()).isEqualTo(1L);
@@ -242,7 +236,6 @@ public class CourseControllerIT extends BaseIT {
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
         assertThat(response.getBody()).isNotNull();
-        assert response.getBody() != null;
         assertThat(response.getBody().status()).isEqualTo(404);
     }
 
@@ -259,7 +252,6 @@ public class CourseControllerIT extends BaseIT {
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
         assertThat(response.getBody()).isNotNull();
-        assert response.getBody() != null;
         List<Long> groupIds = response.getBody().groups().stream()
                 .map(GroupShortResponseDto::id)
                 .collect(Collectors.toList());
